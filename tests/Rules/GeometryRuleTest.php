@@ -102,7 +102,7 @@ test('will reject geojson with null coordinates instead of throwing', function (
         $ruleMessage = $message;
     });
 
-    expect($ruleMessage)->toBeString();
+    expect($ruleMessage)->toBe('Invalid GeoJSON: Unable to parse the geometry');
 })->with([
     'point' => [['type' => 'Point', 'coordinates' => null]],
     'linestring' => [['type' => 'LineString', 'coordinates' => null]],
