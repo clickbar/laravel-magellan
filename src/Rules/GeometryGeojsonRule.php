@@ -42,6 +42,9 @@ class GeometryGeojsonRule implements ValidationRule
             }
         } catch (\Exception $exception) {
             $fail($exception->getMessage());
+        } catch (\Error) {
+            // PHP error messages contain internal file paths, so they are not passed to the client
+            $fail('Invalid GeoJSON: Unable to parse the geometry');
         }
     }
 }
